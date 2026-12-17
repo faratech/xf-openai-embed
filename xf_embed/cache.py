@@ -34,7 +34,7 @@ def _vector_cache_keys(query: str):
     # established default embedding space; all other models are isolated.
     keys = [f"xf_embed:qemb:{qualified}"]
     if settings.OPENAI_EMBEDDING_MODEL == "text-embedding-3-small" and settings.OPENAI_DIMENSIONS == 1536:
-        keys.extend((f"xfai:qemb:{h}", f"xf:xfai:qemb:{h}", f"xf_embed:qemb:{h}"))
+        keys.extend((f"xf:xfai.qemb.{h}", f"xfai:qemb:{h}", f"xf:xfai:qemb:{h}", f"xf_embed:qemb:{h}"))
     return f"qemb:{qualified}", keys
 
 
